@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>eSAOファントム・バレット 設定当てクイズ｜PHANTOM NAVI</title>
+<meta name="description" content="設定を伏せたまま確率どおりに打ち進め、CHECK-SIXランプ・おみくじ・トロフィーを見て設定を予想。最後に答え合わせ。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://phantom-simulator.vercel.app/">
+<meta property="og:title" content="eSAOファントム・バレット 設定当てクイズ">
+<meta property="og:description" content="示唆を見ながら設定を予想して、最後に答え合わせ。回転数・投資・収支も出ます。">
+<meta property="og:image" content="https://phantom-simulator.vercel.app/ogp.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@salalymanpachit">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+:root{--bg:#07090c;--ln:#22323c;--tl:#3fe0cc;--gd:#e9bb63;--rd:#ff4d5e;--pu:#9b6bff;--tx:#e8eef2;--mu:#8fa1ad}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 40% at 50% 0%,#11303a,transparent 60%),var(--bg);color:var(--tx);font:15px/1.65 "Noto Sans JP","Hiragino Sans",system-ui,sans-serif;padding-bottom:40px}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px}
+header{padding:16px 0 6px}
+header h1{margin:0;font-size:21px;color:var(--tl);letter-spacing:.03em}
+header p{margin:0;color:var(--mu);font-size:12.5px}
+.flow{display:flex;gap:4px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
+.flow span{flex:none;font-size:11.5px;padding:4px 8px;border:1px solid var(--ln);border-radius:12px;color:var(--mu);background:#0b1115}
+.flow span.lt{border-color:#3fe0cc55}.flow span.top{border-color:#e9bb6366}.flow span.zone{border-color:#9b6bff66}
+.flow span.on{border-color:var(--tl);color:#05201c;background:var(--tl);font-weight:800}
+.card{background:linear-gradient(160deg,#121b21,#0c1216);border:1px solid var(--ln);padding:14px;margin:10px 0;border-radius:6px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:3px;background:#3fe0cc22;color:var(--tl);border:1px solid #3fe0cc66}
+.tag.gd{background:#e9bb6322;color:var(--gd);border-color:#e9bb6366}.tag.pu{background:#9b6bff22;color:#c7a8ff;border-color:#9b6bff66}.tag.rd{background:#ff4d5e22;color:#ff9aa5;border-color:#ff4d5e66}
+h2{margin:6px 0 4px;font-size:20px;line-height:1.35}
+.lead{color:#c9d6dd;margin:0 0 8px}
+.mach{position:relative;margin:10px auto 6px;width:100%;max-width:330px;aspect-ratio:16/11;border:2px solid #33444f;border-radius:14px;background:#0b1014}
+.scr{position:absolute;z-index:1;left:12%;right:12%;top:12%;bottom:27%;border:2px solid #2a5d58;border-radius:6px;background:#10202a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12.5px;color:#cfe7e3;padding:6px;line-height:1.4}
+.scr b{font-size:16px;color:#fff;display:block}
+.part{position:absolute;z-index:3;font-size:10px;font-weight:800;border-radius:3px;display:flex;align-items:center;justify-content:center}
+.p-cnt{left:3%;top:4%;padding:1px 6px;background:#20313a;border:1px solid #5a6b76;color:#dfe9ee}
+.p-cnt.pu{background:#4b2a78;border-color:#b78bff;color:#f1e6ff;box-shadow:0 0 10px #9b6bff88}
+.p-tsu{left:27%;top:4%;padding:1px 5px;background:#20313a;border:1px solid var(--gd);color:var(--gd)}
+.p-win{right:3%;top:4%;width:21%;height:21%;background:#20313a;border:1px solid #8fd3ff;color:#8fd3ff;font-weight:400}
+.p-win.odd{background:#3a1d22;border-color:var(--rd);color:#ffb3bb}
+.p-lamp{left:3.5%;top:42%;width:14px;height:14px;border-radius:50%;background:#2a343b;border:2px solid #33444f}
+.p-lamp.white{background:#e9eef2}.p-lamp.red{background:var(--rd);box-shadow:0 0 12px var(--rd)}.p-lamp.green{background:#4fe08a;box-shadow:0 0 12px #4fe08a}
+.p-demo{right:15%;top:24%;color:#2a1a00;background:var(--gd);padding:0 5px}
+.p-btn{left:41%;bottom:4%;width:18%;height:9%;border-radius:10px;border:1px solid var(--tl);color:#bfeee7;background:#20313a;font-weight:700}
+.p-meter{left:12%;right:12%;bottom:18%;height:6px;border-radius:3px;background:#1b262d;overflow:hidden}
+.p-meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gd),#fff1b0)}
+.hl{outline:2px solid var(--tl);outline-offset:3px;animation:hp 1.4s ease-in-out infinite}
+.num{position:absolute;z-index:5;width:20px;height:20px;border-radius:50%;background:var(--tl);color:#05201c;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:2}
+@keyframes hp{50%{outline-color:#3fe0cc44}}
+@media (prefers-reduced-motion:reduce){.hl{animation:none}}
+.look{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.look li{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.look li i{flex:none;font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--tl);color:#05201c;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.look li span b{color:#fff}
+.app{margin-top:10px;padding:9px 11px;border-left:4px solid var(--tl);background:#3fe0cc12;font-size:14px}
+.app small{display:block;color:var(--tl);font-weight:800;font-size:12px}
+.info{margin-top:8px;font-size:12.5px;color:var(--mu)}
+.choices{display:grid;gap:8px;margin-top:12px}
+.qz{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}.qb{flex-direction:column;justify-content:center;gap:0;padding:8px 2px;font-weight:700;font-size:20px;line-height:1.1}.qb small{font-size:10px;font-weight:500}
+.qres{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:8px;margin-bottom:12px;border:1px solid var(--ln)}.qres b{font-size:20px}.qres.ok{border-color:var(--gd);background:rgba(240,190,60,.12)}.qres.near{border-color:#4fd1c5}.qres span{font-size:13px;opacity:.85}
+.shr pre{white-space:pre-wrap;font:12px/1.6 inherit;background:#0b1115;border:1px dashed var(--ln);border-radius:6px;padding:10px;margin:0 0 8px;user-select:all}
+.mtr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:sticky;top:0;z-index:20;background:#0a1013ee;backdrop-filter:blur(4px);border:1px solid var(--ln);border-radius:8px;padding:8px 8px 6px;margin:0 0 10px}
+.mtr div{display:flex;flex-direction:column;align-items:center;min-width:0}.mtr small{font-size:10px;color:var(--mu)}.mtr b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.mtr b i{font-style:normal;font-size:10px;margin-left:1px;color:var(--mu)}
+.mtr .pl b{color:#5fe3a1}.mtr .mi b{color:#ff7a7a}.mtr p{grid-column:1/-1;margin:2px 0 0;font-size:10.5px;color:var(--mu);text-align:center}.mtr .fl{display:block;color:var(--gd);font-weight:700;font-size:12px;animation:fl 1.2s}
+@keyframes fl{0%{transform:scale(1.25);opacity:0}30%{opacity:1;transform:scale(1)}}
+.drawn{border:1px solid var(--gd);border-radius:8px;padding:8px 10px;margin:10px 0 4px;background:rgba(240,190,60,.06)}.drawn small{display:block;font-size:11px;color:var(--gd);margin-bottom:4px}.drawn div{font-size:13.5px;padding:5px 6px;color:var(--mu);opacity:.55}.drawn div.hit{opacity:1;color:#fff;font-weight:700;background:rgba(240,190,60,.18);border-radius:5px}
+.art{display:block;margin:14px 0 8px;padding:13px 14px;border:1px solid var(--gd);border-radius:8px;color:var(--gd);font-weight:700;text-decoration:none;text-align:center;background:rgba(240,190,60,.08)}.art small{display:block;font-size:11.5px;font-weight:500;color:var(--mu);margin-top:3px}
+.ch{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--ln);background:#0b1115;color:var(--tx);padding:11px 12px;border-radius:6px;font:inherit;cursor:pointer}
+.ch:hover{border-color:var(--tl)}
+.ch.dice{justify-content:center;border-color:var(--gd);color:var(--gd);font-weight:800}
+.ch.go{justify-content:center;background:linear-gradient(90deg,var(--tl),#2bb3a3);color:#04221f;border-color:var(--tl);font-weight:800}
+.fw{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.fw button{border-radius:6px;padding:10px 8px;text-align:center;cursor:pointer;font:inherit;color:#fff;border:2px solid transparent}
+.fw .t{font-size:11px;opacity:.9}.fw .n{font-size:16px;font-weight:900;display:block;line-height:1.25}.fw .d{font-size:11.5px;display:block;margin-top:2px}.fw .pc{display:block;font-size:18px;font-weight:900;margin-top:4px}
+.fw .judge,.fw .bob{background:linear-gradient(160deg,#7a1b24,#3b0c12)}.fw .epi{background:linear-gradient(160deg,#5b2a8a,#2a0f45)}.fw .ph{background:linear-gradient(160deg,#8a6a1c,#3d2d07)}
+.fw button.dim{opacity:.35;pointer-events:none}
+.fw button:hover{border-color:#fff}
+.bul{display:flex;gap:10px;justify-content:center;margin:12px 0 4px}
+.bul div{width:72px;border:1px solid var(--ln);border-radius:6px;padding:6px 4px;text-align:center;background:#0b1115}
+.bul div b{display:block;font-size:22px;line-height:1.1}
+.bul div small{font-size:11px;color:var(--mu)}
+.bul div.hit{border-color:var(--gd);background:#e9bb6322}.bul div.hit b{color:var(--gd)}
+.bul div.miss{opacity:.45}
+.bul div.next{border-color:var(--tl);box-shadow:0 0 0 1px #3fe0cc66}
+.sum{display:flex;gap:6px;margin-top:4px;font-size:12.5px;color:var(--mu);flex-wrap:wrap}
+.sum span{border:1px solid var(--ln);border-radius:12px;padding:2px 8px}
+.rec{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.rec span{font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid var(--tl);color:var(--tl)}
+.rec span.w{border-color:var(--ln);color:var(--mu)}
+.top{display:flex;gap:8px;align-items:center;margin:6px 0}
+.top select{background:#0b1115;color:var(--tx);border:1px solid var(--ln);border-radius:4px;padding:6px 8px;font:inherit;font-size:14px;flex:1}
+.top label{font-size:12.5px;color:var(--mu);flex:0 0 auto;white-space:nowrap}.top select{min-width:0;flex:1}
+.note{font-size:12px;color:var(--mu)}
+.back{background:none;border:none;color:var(--mu);font:inherit;font-size:13px;cursor:pointer;padding:4px 0}
+</style></head><body><div class="wrap">
+<header><h1>PHANTOM NAVI 演出フロー体験</h1><p>eソードアート・オンライン ファントム・バレット｜座ってから当たり・LT・LT終了まで、どこを見て何をタップするかを順番に</p></header>
+<div id="app"></div>
+<a class="art" href="https://note.com/great_serval457/n/ne8c2ac895ce4" target="_blank" rel="noopener">📝 示唆の読み方と判別手順は note の記事で<small>専用アプリ PHANTOM NAVI 付き</small></a>
+<p class="note">※台の形・ボタンや表示の位置はイメージです（実機のデザインではありません）。振り分けと各継続率は公表値です。LT中の1,500個・300個の内訳は近似です。示唆の出る確率は未公表なので、「確率で進む」では仮の数値を使います。</p>
+</div>
+<script>
+function selTx(){const r=document.createRange();r.selectNodeContents(document.getElementById('shtx'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);try{document.execCommand('copy')}catch(e){}}
+function QS(){try{return JSON.parse(localStorage.getItem('pbsim_q'))||{n:0,ok:0,st:0}}catch(e){return window._qs||{n:0,ok:0,st:0}}}
+function QSave(q){window._qs=q;try{localStorage.setItem('pbsim_q',JSON.stringify(q))}catch(e){}}
+const PB=[229.9,225.2,219.1,208.0,189.8],RPK=18,BPK=250;
+function spinN(n){const m=S.m,need=n*BPK/RPK;if(m.balls>=need)m.balls-=need;else{const u=Math.ceil((need-m.balls)/BPK);m.inv+=u*1000;m.balls+=u*BPK-need}m.rot+=n}
+function nxt(){if(S.m.ng==null)S.m.ng=geo(S.si);return S.m.ng}
+function geo(si){return Math.max(1,Math.ceil(Math.log(1-R())/Math.log(1-1/PB[si])))}
+function payB(n,lab){S.m.balls+=n;S.m.out+=n;S.m.fl=`+${n.toLocaleString()}発（${lab}）`}
+const yen=v=>(v<0?'-':v>0?'+':'')+'¥'+Math.abs(Math.round(v)).toLocaleString();
+function meter(){const m=S.m;if(!m.rot&&!m.inv)return '';const bal=m.balls*4-m.inv,h=m.rot/400;
+ return `<div class="mtr"><div><small>通常回転</small><b>${m.rot.toLocaleString()}<i>回</i></b></div><div><small>投資</small><b>¥${m.inv.toLocaleString()}</b></div><div><small>持ち玉</small><b>${Math.floor(m.balls).toLocaleString()}<i>発</i></b></div><div class="${bal>=0?'pl':'mi'}"><small>収支（等価）</small><b>${yen(bal)}</b></div>
+ <p>経過 約${h<1?Math.round(h*60)+'分':h.toFixed(1)+'時間'}／千円${RPK}回・持ち玉から先に使う計算${m.fl?`<span class="fl">${m.fl}</span>`:''}</p></div>`}
+const HS={sit:'履歴',lamp:'CHECK-SIX',omikuji:'おみくじ',yame:'即ヤメ注意',result:'リザルト',trophy:'トロフィー',after:'LT終了後'};
+function applyCh(c,sc0,pre){if(HS[sc0])S.seen.push({s:HS[sc0],t:c[1]});if(c[3]&&!pre)c[3]()}
+function seenList(){const m=new Map();S.seen.forEach(x=>{const k=x.s+'：'+x.t;m.set(k,(m.get(k)||0)+1)});return [...m].map(([k,n])=>k+(n>1?` ×${n}`:''))}
+const SET=[1,2,4,5,6],LT=[.5,.508,.522,.544,.575],B450=[.09,.10,.12,.15,.185];
+const A1500=LT.map(l=>.01+(l-.5)/.075*.04);
+const FW=i=>{const e=A1500[i],b=B450[i],j=LT[i]-e-b,f=1-LT[i];return {epi:e,bob:b,jok:j,jng:f}};
+const pct=v=>(v*100).toFixed(1).replace(/\.0$/,'')+'%';
+const R=Math.random;
+const init=()=>({si:S0.hidden?Math.floor(Math.random()*5):S0.si,hidden:S0.hidden,auto:S0.auto,cnt:{judge:0,jok:0,bob:0,epi:0,ph:0,lt:0,pay:0},guess:null,drawn:null,seen:[],m:{rot:0,inv:0,balls:0,out:0,last:0,max:0,k2:0,fl:''},mode:'mo',sc:'start',ph:false,lamp:'',purple:false,odd:false,tsui:false,rec:[],lt:null,zl:0});
+let S0={si:0,auto:false,hidden:true},S=init();
+const STAGES=[['start','着席'],['k2','2kチェック'],['normal','通常時'],['hit','大当り振り分け'],['judge','BoB JUDGE'],['yosen','BoB予選'],['kirito','VSキリト'],['finals','BoB FINALS'],['deathgun','VSデス・ガン'],['end','ジ・エンド'],['ltend','LT終了']];
+function stageOf(sc){if(sc==='before'||sc==='sit'||sc==='start')return 'start';if(['k1','lamp','k2v'].includes(sc))return 'k2';
+ if(sc==='omikuji')return 'normal';if(sc==='yame')return 'judge';if(sc==='ltbonus')return S.lt?S.lt.from:'yosen';
+ if(['result','trophy','after'].includes(sc))return 'ltend';return sc}
+function mach(o){o=o||{};const hl=o.hl||[];const n=(k,pos)=>{const i=hl.indexOf(k);return i>=0?`<div class="num" style="${pos}">${i+1}</div>`:''};const c=k=>hl.includes(k)?' hl':'';
+ return `<div class="mach">
+ <div class="part p-cnt${S.purple?' pu':''}${c('cnt')}">${o.cnt??'0'}</div>${n('cnt','left:-8px;top:-10px')}
+ ${S.tsui||hl.includes('tsu')?`<div class="part p-tsu${c('tsu')}">追撃 ホロおみくじ</div>${n('tsu','left:24%;top:-14px')}`:''}
+ <div class="part p-win${S.odd?' odd':''}${c('win')}">${S.odd?'違う！':'小窓'}</div>${n('win','right:-10px;top:-10px')}
+ ${S.mode==='mo'?`<div class="part p-lamp ${S.lamp}${c('lamp')}"></div>${n('lamp','left:-12px;top:38%')}`:''}
+ ${o.demo?`<div class="part p-demo${c('demo')}">ON</div>${n('demo','right:5%;top:4%')}`:''}
+ <div class="scr${c('scr')}">${o.scr||'通常時'}</div>${n('scr','left:46%;top:5%')}
+ <div class="part p-meter${c('meter')}"><i style="width:${o.meter??30}%"></i></div>${n('meter','left:4%;bottom:13%')}
+ <div class="part p-btn${c('btn')}">ボタン</div>${n('btn','left:62%;bottom:1%')}
+ </div>`}
+const look=items=>`<ol class="look">${items.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ol>`;
+const app=t=>`<div class="app"><small>📱 PHANTOM NAVIでは</small>${t}</div>`;
+const tag=(t,c='')=>`<span class="tag ${c}">${t}</span>`;
+const rec=(t,s)=>S.rec.push({t,s});
+function scene(){const i=S.si,f=FW(i);switch(S.sc){
+case 'start':return {tag:tag('はじめに'),h:'設定と進め方を選ぶ',body:`<p class="lead">設定で変わるのは、初当り確率と「大当りの振り分け」です。ここでは、<b>演出の流れ</b>と、そのとき<b>台のどこを見て、アプリで何をタップするか</b>を順番に確認します。</p>
+ <div class="top"><label>遊び方</label><select id="modesel"><option value="h" ${S.hidden?'selected':''}>設定を伏せる（クイズ）</option><option value="c" ${!S.hidden&&!S.auto?'selected':''}>設定を選ぶ・分岐も自分で</option><option value="a" ${!S.hidden&&S.auto?'selected':''}>設定を選ぶ・確率でも進む</option></select></div>
+ ${S.hidden?`<div class="info">本当の設定は最後まで伏せたまま。当たりの振り分けも示唆も、その設定どおりの確率で出ます。好きなところで<b>設定を予想するクイズ</b>に答えると、本当の設定が分かります。${QS().n?`<br>通算成績：${QS().ok} / ${QS().n} 問正解`:''}</div>`:`<div class="top"><label>設定</label><select id="setsel">${SET.map((s,k)=>`<option value="${k}" ${k===i?'selected':''}>設定${s}</option>`).join('')}</select></div>`}`,
+ ch:[['go','朝イチから座る','mo'],['go','途中から座る','mid']]};
+case 'before':return {tag:tag('座る前'),h:S.mode==='mo'?'朝イチ：空き台を見る':'途中から：空き台を見る',body:mach({hl:S.mode==='mo'?['demo']:['demo','cnt','tsu'],demo:true,scr:'客待ちデモ',cnt:S.mode==='mo'?'0':'142'})+look(S.mode==='mo'?['<b>客待ちデモの右上</b>：「ON」なら、トロフィーの出方を店が変えている（店舗カスタマイズ）']:['<b>客待ちデモの右上</b>：「ON」なら、トロフィーの出方を店が変えている','<b>ゲーム数カウンター</b>（液晶左上）：紫ならPHANTOMモード濃厚の空き台','<b>「追撃 ホロおみくじ」</b>（カウンターの横）：あれば次の初当りで設定示唆'])+app(S.mode==='mo'?'店舗と台番号を入れ、「朝イチから打つ」にチェックして実戦スタート。2kチェックが出ます':'「朝イチから打つ」のチェックを外して実戦スタート。2kチェックの①で「追撃 ホロおみくじ」があった／なかったをタップ'),
+ ch:[['next','座る','sit']]};
+case 'sit':return {tag:tag('座ってすぐ'),h:'メニューで初回BONUS履歴を見る',body:mach({hl:['btn','scr'],scr:'<b>メニュー</b>リザルト情報 → 初回BONUS履歴'})+look(['<b>ボタン</b>でメニューを開く（操作は実機の画面案内に従う）','<b>初回BONUS履歴</b>：300個の当たりのアイコンに出るキャラ。'+(S.mode==='mid'?'前の人の分も残っている':'朝イチは前日分が残るか導入後に確認')])+
+ `<div class="info">和人＝設定2以上／詩乃＝設定4以上／明日奈＝設定6／デス・ガン＝設定4否定／シノン＝偶数示唆／キリト＝設定5示唆</div>`+app('2kチェックに並ぶキャラをそのままタップ。なければ「キャラなし」'),
+ ch:[['pick','和人がいた（設定2以上）','k1',()=>rec('履歴：和人',1)],['pick','詩乃がいた（設定4以上）','k1',()=>rec('履歴：詩乃',1)],['pick','明日奈がいた（設定6）','k1',()=>rec('履歴：明日奈',1)],['pick','材料になるキャラなし','k1']],dice:()=>{const r=R();if(S.mode==='mo')return 3;if(i===4&&r<.03)return 2;if(i>=2&&r<.07)return 1;if(i>=1&&r<.12)return 0;return 3}};
+case 'k1':return {tag:tag('2kチェック'),h:'1k目・2k目を打つ（約36回転）',body:mach({hl:['cnt','scr','meter'],scr:'<b>通常時</b>回転体へ5玉に1玉 → 約1/3でスタート',cnt:'18'})+look(['<b>カウンター</b>：紫になっていないか','<b>ノイズ</b>：1変動で3回・強ノイズならPHANTOMモード濃厚','<b>おみくじメーター</b>：回転体に玉が入るほど溜まる（約2,500発で満タン）'])+app('2kチェックの「＋1,000円」を2回。回転数はデータランプへ（タップで上書き）'),
+ ch:S.mode==='mo'?[['next','33回転まで打つ','lamp']]:[['next','2k打った','k2v']]};
+case 'lamp':return {tag:tag('2kチェック'),h:'33回転：CHECK-SIXランプ',body:mach({hl:['lamp'],cnt:'33'})+look(['<b>CHECK-SIXランプ</b>（液晶の左）：電源を入れて33回転後に点灯。赤＝設定2以上濃厚、緑＝設定変更濃厚、白＝デフォルト'])+app('2kチェックの③で赤・緑・白をタップ'),
+ ch:[['pick','赤（設定2以上）','k2v',()=>{S.lamp='red';rec('CHECK-SIX赤',1)}],['pick','緑（設定変更）','k2v',()=>{S.lamp='green';rec('CHECK-SIX緑',0);S.ph=true}],['pick','白（デフォルト）','k2v',()=>{S.lamp='white'}]],dice:()=>{const r=R();return i>0&&r<.3?0:R()<.4?1:2}};
+case 'k2v':{const st=S.rec.filter(r=>r.s).map(r=>r.t);const v=st.some(t=>/明日奈/.test(t))?['ok','閉店まで打つ','設定6濃厚']:st.some(t=>/詩乃/.test(t))?['ok','続ける','設定4以上濃厚']:st.length?['ok','続ける','設定1否定']:S.lamp==='green'?['mid','最初の当たりまで打つ','設定変更（ラムクリア後でPHANTOMモード中）']:['ng','店の傾向で決める','2kでは材料なし。ホールタブで判断'];
+ return {tag:tag('2kの判断'),h:v[1],body:`<p class="lead">${v[2]}。</p>`+app('2kチェックの一番上に、この判断がそのまま出ます')+`<div class="info">ここからは打ち続けたとして、当たりまでの流れを見ていきます。</div>`,ch:[['next','打ち続ける','normal']]}}
+case 'normal':return {tag:tag(S.ph?'通常時（PHANTOMモード中）':'通常時',S.ph?'pu':''),h:'当たりを待つ間に見るもの',body:mach({hl:['cnt','meter','win'],cnt:'87',meter:70})+look(['<b>カウンター・ノイズ</b>：PHANTOMモードのサイン','<b>おみくじメーター</b>：満タン（約2,500発＝4円で約1万円）でフェアスタおみくじ','<b>小ウィンドウ</b>：LT非突入の当たりのあとに見る場所'])+(S.ph?`<div class="info" style="color:#c7a8ff">今はPHANTOMモード中。ここで約450個（PHANTOM BONUS）を引くと、上位LTのBoB FINALSへ直行します。</div>`:'')+app('サインは実戦タブのボタンで。おみくじは設定判別タブで記録（調査中のキャラは計算に使わない）'),
+ ch:[['next','おみくじメーターが満タン','omikuji'],['next','大当り！','hit']],dice:()=>nxt()>180?0:1};
+case 'omikuji':return {tag:tag('フェアスタおみくじ'),h:'メーター満タン：おみくじ',body:mach({hl:['scr'],meter:100,scr:'<b>フェアスタおみくじ</b>キャラで設定・PHANTOMモードを示唆'})+look(['<b>キャラ</b>：キリト＝デフォルト／デス・ガン＝PHANTOMモード滞在示唆／キリトの仲間＝金相当!?／ユイ＆アスナ＝虹相当!?／ほかは調査中'])+app('デス・ガンなら実戦タブの「PHANTOMモードのサイン」でタップ。ほかは設定判別タブで記録'),
+ ch:[['pick','キリト（デフォルト）','normal'],['pick','デス・ガン（PHANTOM示唆）','normal',()=>rec('おみくじ：デス・ガン',0)],['pick','キリトの仲間（金相当!?）','normal',()=>rec('おみくじ：キリトの仲間',0)]],dice:()=>{const r=R();if(S.ph&&r<.15)return 1;if(i>=2&&r<.2)return 2;return 0}};
+case 'hit':{const ph=S.ph;return {tag:tag('大当り','gd'),h:S.m.last?`${S.m.last}回転で大当り！`:'大当りの振り分け',body:`<p class="lead">${S.hidden?'通常時の大当りの振り分けです（設定は伏せているので、設定1〜6の幅で表示）。':'設定'+SET[i]+'の、通常時の大当りの振り分けです。'}どれを引いたかで、この先の流れが変わります。タップして進んでください。${ph?'<br><b style="color:#c7a8ff">今はPHANTOMモード中なので、約450個はPHANTOM BONUS（上位LT直行）になります。</b>':''}</p>
+ <div class="fw" ${S.hidden?'style="pointer-events:none"':''}>
+ <button class="judge" data-fw="judge"><span class="t">約300個</span><span class="n">BoB JUDGE</span><span class="d">昇格成功でBoB予選へ</span><span class="pc">${S.hidden?'90〜76.5%':pct(f.jok+f.jng)}</span></button>
+ <button class="bob ${ph?'dim':''}" data-fw="bob"><span class="t">約450個</span><span class="n">BoB BONUS</span><span class="d">LT（BoB予選）直行</span><span class="pc">${ph?'—':S.hidden?'9〜18.5%':pct(f.bob)}</span></button>
+ <button class="epi" data-fw="epi"><span class="t">特化ZONE</span><span class="n">EPILOGUE BONUS</span><span class="d">約1,500個＋VSキリト直行</span><span class="pc">${S.hidden?'1〜5%':pct(f.epi)}</span></button>
+ <button class="ph ${ph?'':'dim'}" data-fw="ph"><span class="t">約450個</span><span class="n">PHANTOM BONUS</span><span class="d">PHANTOMモード中だけ。BoB FINALS直行</span><span class="pc">${ph?(S.hidden?'9〜18.5%':pct(f.bob)):'—'}</span></button>
+ </div>
+ <div class="info">${S.hidden?'BoB JUDGEのうち、昇格成功（LT突入）は約44%。':`BoB JUDGEの${pct(f.jok+f.jng)}のうち、昇格成功（LT突入）は${pct(f.jok)}。`}失敗のうち約4割がPHANTOMモードへ移行します。設定が上がるほど、BoB JUDGEが減って約450個と特化ZONEが増えます（設定1→6：約450個 9%→18.5%、特化ZONE 1%→5%）。</div>`+app('出玉のボタン（1500・450・300）をタップし、当たった回転数を確かめて「記録する」。振り分けは自動で記録され、設定推測に使われます'),ch:[],dice:true}}
+case 'judge':return {tag:tag('BoB JUDGE','rd'),h:'約300個：昇格演出',body:mach({hl:['scr'],scr:'<b>BoB JUDGE</b>昇格成功ならBoB予選へ'})+`<div class="info">昇格成功は、JUDGEのうち約${Math.round(f.jok/(f.jok+f.jng)*100)}%。</div>`+look(['<b>初回BONUS履歴</b>：この当たりのアイコンにキャラが出る（あとでメニューで確認）'])+app('昇格成功なら「300個（LT突入）」、失敗なら「300個（LT非突入）」のボタン'),
+ ch:[['pick','昇格成功 → BoB予選','yosen',()=>{startLT('yosen');S.cnt.jok++}],['pick','昇格失敗 → 通常時へ','yame']],dice:()=>R()<f.jok/(f.jok+f.jng)?0:1};
+case 'yame':return {tag:tag('LT非突入の当たり後','rd'),h:'即ヤメ注意：PHANTOMモードかも',body:mach({hl:['scr','win','cnt'],scr:'<b>トロフィー</b>（出れば）→ 通常画面へ'})+look(['<b>トロフィー</b>：銅＝設定2以上／銀・金＝設定4以上／ゼブラ＝設定5以上／虹＝設定6','<b>小ウィンドウ</b>：通常画面に戻ったとき、いつもと違えばPHANTOMモード濃厚','<b>カウンター・ノイズ</b>：紫、ノイズ3回・強ノイズも濃厚'])+`<div class="info">LT非突入の当たり後は約40%でPHANTOMモードへ。見た目が通常でも、すぐヤメるのはもったいない場面です。</div>`+app('即ヤメ注意カードが出る。トロフィー → サインの順にタップ。何もなければ「どれも出ていない」'),
+ ch:[['pick','小ウィンドウがいつもと違う（PHANTOM濃厚）','normal',()=>{S.odd=true;S.ph=true;rec('小ウィンドウ',0)}],['pick','銅トロフィーが出た','normal',()=>{rec('銅トロフィー',1);S.ph=R()<.4}],['pick','何も出ない（それでも約40%）','normal',()=>{S.ph=R()<.4}]],dice:()=>{const r=R();return r<.2?0:r<.25&&i>0?1:2}};
+case 'yosen':case 'finals':{const L=S.lt,top=S.sc==='finals';
+ return {tag:tag(top?'上位LT':'LT',top?'gd':''),h:top?'BoB FINALS（弾丸3発・連チャン率約80%）':'BoB予選（弾丸3発・連チャン率約70%）',
+ body:`<p class="lead">3回の当落演出で大当りを狙います。1・2発目は約1/${top?'1.9':'2.5'}、3発目は約1/6.0。どこかで当たれば弾丸が補充されて継続です。${top?'ゲーム性はBoB予選と同じで、連チャン性能がアップ。':''}</p>
+ <div class="bul">${[0,1,2].map(k=>`<div class="${L.b[k]==='o'?'hit':L.b[k]==='x'?'miss':k===L.b.length?'next':''}"><b>${L.b[k]==='o'?'当':L.b[k]==='x'?'×':k+1}</b><small>${k<2?(top?'約1/1.9':'約1/2.5'):'約1/6.0'}</small></div>`).join('')}</div>`
+ +look([`<b>到達ルート</b>：今は${top?'BoB FINALS':'BoB予選'}`,top?'当たって「デス・ガン発見」なら、上位特化ZONEのVSデス・ガンへ':'当たって「デス・ガン以外のあおり成功」なら、特化ZONEのVSキリトへ'])+app(`LT中はボタンが自動で切り替わる。継続は「継続」、${top?'VSデス・ガン':'VSキリト'}へ行ったら「次の段へ」、終わったら「LT終了」`),
+ ch:L.b.length>=3?[]:[['shot',`${L.b.length+1}発目の演出を見る`,null]],dice:false}}
+case 'ltbonus':{const L=S.lt;if(!L){S.sc='normal';return scene()}const top=L.from==='finals';return {tag:tag('BONUS','gd'),h:'当たり！約300 or 1,500個',body:`<p class="lead">${top?'BoB FINALS':'BoB予選'}で当たり。演出で行き先が分かれます。</p>`+app('当たった出玉のボタンをタップ'),
+ ch:top?[['pick','デス・ガン発見 → VSデス・ガン','deathgun',()=>{L.pay+=1400;L.hits++;S.zl=0}],['pick','そのままBoB FINALS継続','finals',()=>{L.pay+=R()<.5?1400:280;L.hits++;L.b=[]}]]
+ :[['pick','デス・ガン以外のあおり成功 → VSキリト','kirito',()=>{L.pay+=1400;L.hits++;S.zl=0}],['pick','そのままBoB予選継続','yosen',()=>{L.pay+=R()<.5?1400:280;L.hits++;L.b=[]}]],dice:()=>R()<.3?0:1}}
+case 'kirito':case 'deathgun':case 'end':{const L=S.lt,nm={kirito:'Phantom BREAK VSキリト',deathgun:'Phantom BREAK VSデス・ガン',end:'Phantom BREAK ジ・エンド'}[S.sc];
+ const lead={kirito:'特化ZONE（BONUSループ）。シノンが勝ち続ける限り出玉獲得＆継続。',deathgun:'上位特化ZONE。継続時（1,500個）の約1/6で、最上位のジ・エンドへ。',end:'最上位特化ZONE。狙撃失敗でループが終わっても、VSデス・ガンから再突入。'}[S.sc];
+ const after={kirito:['BONUSループ終了 → BoB FINALS','finals'],deathgun:['BONUSループ終了 → BoB FINALS','finals'],end:['狙撃失敗 → VSデス・ガン再突入','deathgun']}[S.sc];
+ const chs=[['pick','継続（約300 or 1,500個）',S.sc,()=>{L.pay+=R()<.6?1400:280;L.hits++;S.zl++}]];
+ if(S.sc==='deathgun')chs.push(['pick','IT\'S SHOW TIME → ジ・エンド','end',()=>{L.pay+=1400;L.hits++;S.zl=0}]);
+ chs.push(['pick',after[0],after[1],()=>{L.b=[]}]);
+ return {tag:tag(S.sc==='kirito'?'特化ZONE':S.sc==='deathgun'?'上位特化ZONE':'最上位特化ZONE','pu'),h:nm+'（継続率約61%）',body:`<p class="lead">${lead}</p><div class="info">このZONEの継続：${S.zl}回</div>`+app('特化ZONE中もボタンは自動で切り替わる。継続・次の段へ・終了をそのまま押す'),
+ ch:chs,dice:()=>{if(R()<.61){if(S.sc==='deathgun'&&R()<1/6)return 1;return 0}return chs.length-1}}}
+case 'result':{const L=S.lt;if(!L){S.sc='after';return scene()}if(!L.counted){L.counted=1;S.cnt.lt++;S.cnt.pay+=L.pay;payB(L.pay,'LT出玉')}return {tag:tag('LT終了','rd'),h:'リザルト画面のキャラを見る',body:mach({hl:['scr'],scr:`<b>リザルト</b>${L.hits}回継続・約${L.pay.toLocaleString()}発`})+look(['<b>リザルト画面</b>：休息＝設定2以上／明日奈＝設定4以上／夏祭り＝設定6／詩乃＝高設定示唆（強）／シノン＝高設定示唆（弱）'])+app('即ヤメ注意カードの「リザルト画面」でタップ'),
+ ch:[['pick','休息（設定2以上）','trophy',()=>rec('リザルト：休息',1)],['pick','明日奈（設定4以上）','trophy',()=>rec('リザルト：明日奈',1)],['pick','夏祭り（設定6）','trophy',()=>rec('リザルト：夏祭り',1)],['pick','それ以外・デフォルト','trophy']],dice:()=>{const r=R();return i>0&&r<.06?0:i>1&&r<.1?1:i===4&&r<.13?2:3}}}
+case 'trophy':return {tag:tag('LT終了','rd'),h:'トロフィーを見る',body:look(['<b>トロフィー</b>：銅＝設定2以上／銀＝設定4以上／金＝設定4以上+α／ゼブラ＝設定5以上／虹＝設定6'])+app('即ヤメ注意カードの「トロフィー」でタップ'),
+ ch:[['pick','銀トロフィー（設定4以上）','after',()=>rec('銀トロフィー',1)],['pick','虹トロフィー（設定6）','after',()=>rec('虹トロフィー',1)],['pick','出ない','after']],dice:()=>{const r=R();return i>1&&r<.05?0:i===4&&r<.07?1:2}};
+case 'quiz':{const c=S.cnt,hits=c.judge+c.bob+c.epi+c.ph;return {tag:tag('設定予想クイズ','gd'),h:'この台の設定は？',body:`<p class="lead">ここまでの当りと示唆から、設定を予想してください。</p>${look([`通常 ${S.m.rot.toLocaleString()}回転で初当り ${hits}回（1/${hits?Math.round(S.m.rot/hits):'—'}）／投資 ¥${S.m.inv.toLocaleString()}`,`内訳：BoB JUDGE ${c.judge}／BoB BONUS ${c.bob}／EPILOGUE ${c.epi}／PHANTOM ${c.ph}）`,`LT ${c.lt}回`,`出た示唆：${S.seen.length?'<br>'+seenList().map(x=>'・'+x).join('<br>'):'なし'}`])}<div class="qz">${SET.map((v,k)=>`<button class="ch go qb" data-guess="${k}"><small>設定</small>${v}</button>`).join('')}</div><div class="info">ヒント：BoB BONUS・EPILOGUEが多いほど高設定寄り。紫カウンターやノイズ3回などの濃厚系が出ていれば、そこから絞れます。</div>`,ch:[['next','予想せずに答えを見る','reveal']]}}
+case 'reveal':{const c=S.cnt,st=S.rec.filter(r=>r.s).map(r=>r.t);const g=S.guess,hits=c.judge+c.bob+c.epi+c.ph,ok=g===i,near=g!=null&&!ok&&Math.abs(g-i)===1;const sc=QS();const msg=g==null?'':ok?'🎯 正解！':near?'惜しい！ひとつ隣でした':'はずれ';const share=g==null?'':`【PHANTOM NAVI 設定予想クイズ】\n初当り${hits}回で「設定${SET[g]}」と予想 → 正解は設定${SET[i]}${ok?'🎯':''}\n${S.m.rot.toLocaleString()}回転・投資¥${S.m.inv.toLocaleString()}・収支${yen(S.m.balls*4-S.m.inv)}\n通算 ${sc.ok}/${sc.n}問正解\n#eSAOファントムバレット #PHANTOMNAVI`;return {tag:tag('答え合わせ','gd'),h:'本当の設定は 設定'+SET[i],body:`${g!=null?`<div class="qres ${ok?'ok':near?'near':'ng'}"><b>${msg}</b><span>あなたの予想：設定${SET[g]}</span><span>通算 ${sc.ok} / ${sc.n} 問正解${sc.st>1?`（${sc.st}連続正解中）`:''}</span></div><div class="shr"><pre id="shtx">${share}</pre><button class="ch go" data-copy="1">結果をコピー（Xに貼れます）</button></div>`:''}<p class="lead">ここまでの当たりと示唆です。</p>${look([`通常 ${S.m.rot.toLocaleString()}回転（最大ハマり ${S.m.max}回）／投資 ¥${S.m.inv.toLocaleString()}／総出玉 ${S.m.out.toLocaleString()}発／収支 ${yen(S.m.balls*4-S.m.inv)}（等価）`,`大当り：BoB JUDGE ${c.judge}回（昇格成功${c.jok}回）／BoB BONUS ${c.bob}回／EPILOGUE ${c.epi}回／PHANTOM BONUS ${c.ph}回`,`LT：${c.lt}回、獲得 約${c.pay.toLocaleString()}発`,`濃厚系の示唆：${st.length?st.join('、'):'なし'}`,`出た示唆：${S.seen.length?seenList().join('、'):'なし'}`])}<div class="info">${st.length?'濃厚系の示唆が出ていれば、その時点で設定の幅が絞れていたはずです。':'濃厚系の示唆が出ないまま進むこともよくあります。数字だけで設定を見抜くには、1日以上かかる台です。'}</div>`,ch:[['next','続きから打つ',S.back||'normal'],['next','別の台でもう一度','__reset']]}}
+case 'after':return {tag:tag('LT終了後','rd'),h:'通常画面に戻ったら',body:mach({hl:['cnt','tsu','win'],cnt:'0'})+look(['<b>カウンター</b>：紫ならPHANTOMモード濃厚（LT終了後の移行は約12.5%）','<b>「追撃 ホロおみくじ」</b>：点灯。次の初当りで追撃おみくじ（設定示唆）','<b>ノイズ</b>：3回・強ノイズも濃厚'])+app('即ヤメ注意カードでサインをタップ。何もなければ「どれも出ていない」で閉じる'),
+ ch:[['pick','カウンターが紫（PHANTOM濃厚）','normal',()=>{S.purple=true;S.ph=true;rec('カウンター紫',0)}],['pick','何も出ない','normal',()=>{S.ph=R()<.125}]],dice:()=>R()<.1?0:1};
+}}
+function startLT(st){S.lt={pay:0,hits:0,b:[],from:st};S.zl=0}
+function go(sc){const prev=S.sc;S.m.fl='';
+ if(sc==='k2v'&&!S.m.k2){S.m.k2=1;spinN(36);S.m.fl='2k打ち込み（約36回転）'}
+ if(sc==='normal'&&prev==='k2v'&&!S.m.k2){S.m.k2=1;spinN(36)}
+ if(sc==='omikuji'&&prev==='normal'){const g=nxt();if(g>180)S.m.ng=g-180;else S.m.ng=null;spinN(180);S.m.fl='おみくじまで約180回転（約1万円分）'}
+ if(sc==='hit'&&['normal','omikuji'].includes(prev)){const g=nxt();S.m.ng=null;spinN(g);S.m.last=S.m.rot-(S.m.hitAt||0);S.m.hitAt=S.m.rot;if(S.m.last>S.m.max)S.m.max=S.m.last;S.m.fl=`前回から${S.m.last}回転で大当り`}
+if(sc==='hit')S.odd=false;if(sc==='after'){S.tsui=true;S.purple=false}
+ if(prev==='normal'&&sc==='hit'&&S.tsui){}
+ S.sc=sc;if((sc==='yosen'||sc==='finals')&&S.lt)S.lt.from=sc;render();window.scrollTo({top:0,behavior:'smooth'})}
+function fwPick(k){S.purple=false;S.cnt[k]++;const fl=S.m.fl;
+ if(S.tsui){S.tsui=false;rec('追撃おみくじ（次の初当りで発生）',0)}
+ if(k==='judge'){go('judge');payB(280,'BoB JUDGE');render()}
+ else if(k==='bob'){startLT('yosen');S.ph=false;go('yosen');payB(420,'BoB BONUS');render()}
+ else if(k==='epi'){startLT('kirito');S.lt.pay+=1400;S.lt.hits++;S.ph=false;go('kirito')}
+ else if(k==='ph'){startLT('finals');S.ph=false;go('finals');payB(420,'PHANTOM BONUS');render()}
+ else if(k==='epi'){S.m.fl='+1,400発はLTの出玉に加算';render()}}
+function render(){const sc=scene(),st=stageOf(S.sc),A=document.getElementById('app');
+ A.innerHTML=`<div class="flow">${STAGES.map(s=>`<span class="${s[0]===st?'on':''} ${s[0]==='yosen'?'lt':s[0]==='finals'?'top':['kirito','deathgun','end'].includes(s[0])?'zone':''}">${s[1]}</span>`).join('')}</div>
+ ${['start','before','sit','k1','lamp'].includes(S.sc)&&!S.m.rot?'':meter()}<div class="card">${sc.tag}<h2>${sc.h}</h2>${sc.body}
+ ${S.lt&&['yosen','finals','kirito','deathgun','end','ltbonus'].includes(S.sc)?`<div class="sum"><span>このLT：${S.lt.hits}回継続</span><span>獲得 約${S.lt.pay.toLocaleString()}発</span></div>`:''}
+ ${S.drawn&&S.drawn.sc===S.sc?`<div class="drawn"><small>🎲 抽選の結果</small>${sc.ch.filter(c=>c[0]==='pick').map(c=>`<div class="${sc.ch.indexOf(c)===S.drawn.k?'hit':''}">${sc.ch.indexOf(c)===S.drawn.k?'▶ ':''}${c[1]}</div>`).join('')}</div>`:''}
+ <div class="choices">${S.drawn&&S.drawn.sc===S.sc?`<button class="ch go" data-apply="1">この結果で次へ</button>`:(sc.ch||[]).filter(c=>!(S.hidden&&(c[0]==='pick'||typeof sc.dice==='function')&&S.sc!=='reveal')).map((c)=>`<button class="ch ${['next','go','shot'].includes(c[0])?'go':''}" data-ch="${sc.ch.indexOf(c)}">${c[1]}</button>`).join('')}
+ ${!(S.drawn&&S.drawn.sc===S.sc)&&(S.auto||S.hidden)&&sc.dice!==false&&(sc.dice===true||(typeof sc.dice==='function'&&(sc.ch||[]).length>1))?`<button class="ch ${S.hidden?'go':'dice'}" data-dice="1">${S.hidden?'次へ（確率で抽選）':'確率で進む'}</button>`:''}
+ ${S.hidden&&!['start','reveal','quiz'].includes(S.sc)?`<button class="back" data-reveal="1" style="color:var(--gd)">${S.guess==null?'設定を予想して答え合わせ（クイズ）':'答え合わせを見る'}</button>`:''}
+ ${S.sc!=='start'?`<button class="back" data-reset="1">← 最初から</button>`:''}</div></div>
+ ${S.rec.length?`<div class="card"><b style="font-size:14px">アプリに記録したもの</b><div class="rec">${S.rec.map(r=>`<span class="${r.s?'':'w'}">${r.t}</span>`).join('')}</div><div class="info">枠が光るもの（濃厚系）は、アプリが自動であり得ない設定を消し、判別に使います。</div></div>`:''}`;
+ const ms=document.getElementById('modesel');if(ms)ms.onchange=e=>{const v=e.target.value;S0.hidden=v==='h';S0.auto=v==='a';S=init();render()};
+ const ss=document.getElementById('setsel');if(ss)ss.onchange=e=>{S.si=S0.si=+e.target.value};
+ A._sc=sc;const on=A.querySelector('.flow .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const sc=document.getElementById('app')._sc;
+ if(b.dataset.reset){S=init();render();window.scrollTo(0,0);return}
+ if(b.dataset.reveal){S.drawn=null;S.back=S.sc;S.sc=S.guess==null?'quiz':'reveal';render();window.scrollTo(0,0);return}
+ if(b.dataset.guess){const g=+b.dataset.guess;S.guess=g;const q=QS();q.n++;if(g===S.si){q.ok++;q.st++}else q.st=0;QSave(q);S.sc='reveal';render();window.scrollTo(0,0);return}
+ if(b.dataset.copy){const t=document.getElementById('shtx').textContent;const done=()=>{b.textContent='コピーしました';};try{navigator.clipboard.writeText(t).then(done,()=>{selTx();done()})}catch(e){selTx();done()}return}
+ if(b.dataset.fw){if(S.hidden)return;fwPick(b.dataset.fw);return}
+ if(b.dataset.dice){
+  if(S.sc==='hit'){const f=FW(S.si),r=R();fwPick(r<f.epi?'epi':r<f.epi+f.bob?(S.ph?'ph':'bob'):'judge');return}
+  const k0=typeof sc.dice==='function'?sc.dice():0;const k=sc.ch[k0]?k0:sc.ch.length-1;const c=sc.ch[k];if(!c)return;
+  if(c[0]==='pick'&&sc.ch.filter(x=>x[0]==='pick').length>1){S.drawn={sc:S.sc,k};if(c[3])c[3]();render();return}
+  applyCh(c,S.sc);go(c[2]);return}
+ if(b.dataset.apply){const d=S.drawn;if(!d)return;S.drawn=null;const c=sc.ch[d.k];applyCh(c,S.sc,1);go(c[2]);return}
+ if(b.dataset.ch!=null){const c=sc.ch[+b.dataset.ch];
+  if(c[0]==='go'){S.mode=c[2];S.sc='before';S.ph=false;S.lamp='';render();return}
+  if(c[0]==='shot'){const L=S.lt,top=S.sc==='finals';const p=[top?1/1.9:1/2.5,top?1/1.9:1/2.5,1/6][L.b.length];const hit=R()<p;L.b.push(hit?'o':'x');render();
+   if(hit){L.from=S.sc;const sc0=S.sc;setTimeout(()=>{if(S.lt===L&&S.sc===sc0)go('ltbonus')},600);return}
+   if(L.b.length>=3){const sc1=S.sc;setTimeout(()=>{if(S.lt===L&&S.sc===sc1)go('result')},800)}return}
+  if(c[2]==='__reset'){S=init();render();window.scrollTo(0,0);return}
+  applyCh(c,S.sc);go(c[2])}
+});
+render();
+</script></body></html>

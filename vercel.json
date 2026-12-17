@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/note", "destination": "/index.html" },
+    { "source": "/x", "destination": "/index.html" }
+  ]
+}
