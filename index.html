@@ -112,7 +112,7 @@ const HS={sit:'履歴',lamp:'CHECK-SIX',omikuji:'おみくじ',yame:'即ヤメ�
 function applyCh(c,sc0,pre){if(HS[sc0])S.seen.push({s:HS[sc0],t:c[1]});if(c[3]&&!pre)c[3]()}
 function seenList(){const m=new Map();S.seen.forEach(x=>{const k=x.s+'：'+x.t;m.set(k,(m.get(k)||0)+1)});return [...m].map(([k,n])=>k+(n>1?` ×${n}`:''))}
 const SET=[1,2,4,5,6],LT=[.5,.508,.522,.544,.575],B450=[.09,.10,.12,.15,.185];
-const A1500=LT.map(l=>.01+(l-.5)/.075*.04);
+const A1500=[.01,.015,.02,.03,.05];// 通常時の1500個(EPILOGUE)の割合 設定1・2・4・5・6
 const FW=i=>{const e=A1500[i],b=B450[i],j=LT[i]-e-b,f=1-LT[i];return {epi:e,bob:b,jok:j,jng:f}};
 const pct=v=>(v*100).toFixed(1).replace(/\.0$/,'')+'%';
 const R=Math.random;
@@ -176,16 +176,16 @@ case 'yosen':case 'finals':{const L=S.lt,top=S.sc==='finals';
  +look([`<b>到達ルート</b>：今は${top?'BoB FINALS':'BoB予選'}`,top?'当たって「デス・ガン発見」なら、上位特化ZONEのVSデス・ガンへ':'当たって「デス・ガン以外のあおり成功」なら、特化ZONEのVSキリトへ'])+app(`LT中はボタンが自動で切り替わる。継続は「継続」、${top?'VSデス・ガン':'VSキリト'}へ行ったら「次の段へ」、終わったら「LT終了」`),
  ch:L.b.length>=3?[]:[['shot',`${L.b.length+1}発目の演出を見る`,null]],dice:false}}
 case 'ltbonus':{const L=S.lt;if(!L){S.sc='normal';return scene()}const top=L.from==='finals';return {tag:tag('BONUS','gd'),h:'当たり！約300 or 1,500個',body:`<p class="lead">${top?'BoB FINALS':'BoB予選'}で当たり。演出で行き先が分かれます。</p>`+app('当たった出玉のボタンをタップ'),
- ch:top?[['pick','デス・ガン発見 → VSデス・ガン','deathgun',()=>{L.pay+=1400;L.hits++;S.zl=0}],['pick','そのままBoB FINALS継続','finals',()=>{L.pay+=R()<.5?1400:280;L.hits++;L.b=[]}]]
- :[['pick','デス・ガン以外のあおり成功 → VSキリト','kirito',()=>{L.pay+=1400;L.hits++;S.zl=0}],['pick','そのままBoB予選継続','yosen',()=>{L.pay+=R()<.5?1400:280;L.hits++;L.b=[]}]],dice:()=>R()<.3?0:1}}
+ ch:top?[['pick','デス・ガン発見 → VSデス・ガン','deathgun',()=>{L.pay+=1400;L.hits++;S.zl=0}],['pick','そのままBoB FINALS継続','finals',()=>{L.pay+=R()<3/7?1400:280;L.hits++;L.b=[]}]]
+ :[['pick','デス・ガン以外のあおり成功 → VSキリト','kirito',()=>{L.pay+=1400;L.hits++;S.zl=0}],['pick','そのままBoB予選継続','yosen',()=>{L.pay+=R()<3/7?1400:280;L.hits++;L.b=[]}]],dice:()=>R()<.3?0:1}}
 case 'kirito':case 'deathgun':case 'end':{const L=S.lt,nm={kirito:'Phantom BREAK VSキリト',deathgun:'Phantom BREAK VSデス・ガン',end:'Phantom BREAK ジ・エンド'}[S.sc];
  const lead={kirito:'特化ZONE（BONUSループ）。シノンが勝ち続ける限り出玉獲得＆継続。',deathgun:'上位特化ZONE。継続時（1,500個）の約1/6で、最上位のジ・エンドへ。',end:'最上位特化ZONE。狙撃失敗でループが終わっても、VSデス・ガンから再突入。'}[S.sc];
- const after={kirito:['BONUSループ終了 → BoB FINALS','finals'],deathgun:['BONUSループ終了 → BoB FINALS','finals'],end:['狙撃失敗 → VSデス・ガン再突入','deathgun']}[S.sc];
- const chs=[['pick','継続（約300 or 1,500個）',S.sc,()=>{L.pay+=R()<.6?1400:280;L.hits++;S.zl++}]];
+ const after={kirito:['約300個でループ終了 → BoB FINALS','finals'],deathgun:['約300個でループ終了 → BoB FINALS','finals'],end:['約300個で狙撃失敗 → VSデス・ガン再突入','deathgun']}[S.sc];
+ const chs=[['pick','継続（約1,500個）',S.sc,()=>{L.pay+=1400;L.hits++;S.zl++}],['pick','継続（約300個）',S.sc,()=>{L.pay+=280;L.hits++;S.zl++}]];
  if(S.sc==='deathgun')chs.push(['pick','IT\'S SHOW TIME → ジ・エンド','end',()=>{L.pay+=1400;L.hits++;S.zl=0}]);
- chs.push(['pick',after[0],after[1],()=>{L.b=[]}]);
+ chs.push(['pick',after[0],after[1],()=>{L.pay+=280;L.hits++;L.b=[]}]);
  return {tag:tag(S.sc==='kirito'?'特化ZONE':S.sc==='deathgun'?'上位特化ZONE':'最上位特化ZONE','pu'),h:nm+'（継続率約61%）',body:`<p class="lead">${lead}</p><div class="info">このZONEの継続：${S.zl}回</div>`+app('特化ZONE中もボタンは自動で切り替わる。継続・次の段へ・終了をそのまま押す'),
- ch:chs,dice:()=>{if(R()<.61){if(S.sc==='deathgun'&&R()<1/6)return 1;return 0}return chs.length-1}}}
+ ch:chs,dice:()=>{const r=R();if(r<.6){if(S.sc==='deathgun'&&R()<1/6)return 2;return 0}if(r<.61)return 1;return chs.length-1}}}
 case 'result':{const L=S.lt;if(!L){S.sc='after';return scene()}if(!L.counted){L.counted=1;S.cnt.lt++;S.cnt.pay+=L.pay;payB(L.pay,'LT出玉')}return {tag:tag('LT終了','rd'),h:'リザルト画面のキャラを見る',body:mach({hl:['scr'],scr:`<b>リザルト</b>${L.hits}回継続・約${L.pay.toLocaleString()}発`})+look(['<b>リザルト画面</b>：休息＝設定2以上／明日奈＝設定4以上／夏祭り＝設定6／詩乃＝高設定示唆（強）／シノン＝高設定示唆（弱）'])+app('即ヤメ注意カードの「リザルト画面」でタップ'),
  ch:[['pick','休息（設定2以上）','trophy',()=>rec('リザルト：休息',1)],['pick','明日奈（設定4以上）','trophy',()=>rec('リザルト：明日奈',1)],['pick','夏祭り（設定6）','trophy',()=>rec('リザルト：夏祭り',1)],['pick','それ以外・デフォルト','trophy']],dice:()=>{const r=R();return i>0&&r<.06?0:i>1&&r<.1?1:i===4&&r<.13?2:3}}}
 case 'trophy':return {tag:tag('LT終了','rd'),h:'トロフィーを見る',body:look(['<b>トロフィー</b>：銅＝設定2以上／銀＝設定4以上／金＝設定4以上+α／ゼブラ＝設定5以上／虹＝設定6'])+app('即ヤメ注意カードの「トロフィー」でタップ'),
